@@ -15,7 +15,7 @@ class InMemoryStorage:
         task_id = str(uuid.uuid4())
         new_task = Task(
             id=task_id,
-            *task_data.model_dump(),
+            **task_data.model_dump(),
             is_completed=False,
             created_at=datetime.now(),
             completed_at=None
