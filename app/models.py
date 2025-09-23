@@ -28,10 +28,15 @@ class TaskComplete(BaseModel):
     actual_duration: Optional[int] = None
     notes: Optional[str] = None
 
-class ExecutionLog(BaseModel):
+class TaskCompletionRecord(BaseModel):
     task_id: str
     task_title: str
     estimated_duration: int
     actual_duration: Optional[int] = None
     completion_date: datetime
     notes: Optional[str] = None
+
+class ApplicationLog(BaseModel):
+    timestamp: datetime
+    level: str  # info, warning, error, ...
+    message: str
