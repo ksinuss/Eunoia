@@ -2,7 +2,7 @@ import uuid
 import logging
 from datetime import datetime
 from typing import List, Optional, Dict
-from models import TaskCreate, Task, TaskCompletionUpdate, ExecutionLog
+from models import TaskCreate, Task, TaskComplete, ExecutionLog
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +32,7 @@ class InMemoryStorage:
     def get_task(self, task_id: str) -> Optional[Task]: # by id
         return self.tasks.get(task_id)
     
-    def complete_task(self, task_id: str, completion_data: TaskCompletionUpdate) -> Optional[Task]:
+    def complete_task(self, task_id: str, completion_data: TaskComplete) -> Optional[Task]:
         if task_id not in self.tasks:
             return None
         task = self.tasks[task_id]
@@ -53,7 +53,7 @@ class InMemoryStorage:
     def get_execution_logs(self) -> List[ExecutionLog]: # all
         return self.execution_logs.copy()
     
-    def clear_storage(self): # for tests only
+    def clear(self): # for tests only
         self.tasks.clear()
         self.execution_logs.clear()
         logger.info("Storage has been cleared")

@@ -24,7 +24,7 @@ class Task(TaskBase):
     created_at: datetime
     completed_at: Optional[datetime] = None
 
-class TaskCompletionUpdate(BaseModel):
+class TaskComplete(BaseModel):
     actual_duration: Optional[int] = None
     notes: Optional[str] = None
 
