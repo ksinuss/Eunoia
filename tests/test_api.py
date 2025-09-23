@@ -55,14 +55,23 @@ def test_api():
         print(f"❌ Task completion error: {str(e)}")
         return False
     
-    print("\n5. Checking execution logs...")
+    print("\n5. Deleting storage...")
+    try:
+        response = requests.delete(f"{BASE_URL}/reset/")
+        result = response.json()
+        print(f"✅ {result['message']}")
+    except Exception as e:
+        print(f"Storage cleanup error: {str(e)}")
+        return False
+    
+    print("\n6. Checking execution logs...")
     try:
         response = requests.get(f"{BASE_URL}/execution-logs/")
         result = response.json()
         print(f"✅ Logs found: {result['total_logs']}")
         if result["logs"]:
-            log = result["logs"][-1]
-            print(f"Last log: {log['task_title']}")
+            for log in result["logs"]:
+                print(log)
     except Exception as e:
         print(f"❌ Error receiving logs: {str(e)}")
         return False
