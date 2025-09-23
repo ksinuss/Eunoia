@@ -36,7 +36,7 @@ async def create_new_task(task: TaskCreate):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     except Exception as e:
         logger.warning(f"Unexpected error when creating a task: {str(e)}")
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Internal server error when creating a task")
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
 
 @app.get("/tasks/")
 async def get_all_tasks(completed: Optional[bool] = None):
