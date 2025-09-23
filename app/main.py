@@ -1,15 +1,8 @@
-import logging
-from typing import Optional
-from fastapi import FastAPI, status, HTTPException
+from logger import logger
 from storage import storage
+from typing import Optional
 from models import TaskCreate, TaskComplete
-
-# configuring logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
+from fastapi import FastAPI, status, HTTPException
 
 app = FastAPI(
     title="Eunoia API", 
@@ -19,12 +12,12 @@ app = FastAPI(
 
 @app.get("/")
 async def root():
+    logger.info("Root endpoint called")
     return {"message": "Eunoia MVP - Automated Planning System", "status": "working"}
 
 @app.post("/tasks/", status_code=status.HTTP_201_CREATED)
 async def create_new_task(task: TaskCreate):
     try:
-        logger.info(f"Creating a new task: {task.title}")
         new_task = storage.create_task(task)
         return {
             "success": True,
@@ -41,8 +34,8 @@ async def create_new_task(task: TaskCreate):
 @app.get("/tasks/")
 async def get_all_tasks(completed: Optional[bool] = None):
     try:
-        logger.info(f"Getting tasks: completed={completed}")
         tasks = storage.get_all_tasks(completed)
+        logger.info(f"Getting tasks: completed={completed}")
         return {
             "success": True,
             "total_tasks": len(tasks),
@@ -59,6 +52,7 @@ async def get_task(task_id: str):
         if not task:
             logger.warning(f"Task {task_id} is not found")
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
+        logger.info(f"Successfully receiving the task: {task.title}")
         return {
             "success": True,
             "task": task
@@ -79,7 +73,6 @@ async def complete_task(
         if not task:
             logger.warning(f"Task {task_id} is not found")
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task is not found")
-        logger.info(f"Task {task_id} completed successfully")
         return {
             "success": True,
             "message": "Task completed successfully",
@@ -94,8 +87,8 @@ async def complete_task(
 @app.get("/execution-logs/")
 async def get_execution_logs():
     try:
-        logger.info(f"Getting execution logs")
-        logs = storage.get_execution_logs() 
+        logs = storage.get_application_logs() 
+        logger.info("Getting execution logs successfully")
         return {
             "success": True,
             "total_logs": len(logs),

@@ -1,15 +1,13 @@
 import uuid
-import logging
+from logger import logger
 from datetime import datetime
 from typing import List, Optional, Dict
-from models import TaskCreate, Task, TaskComplete, ExecutionLog
-
-logger = logging.getLogger(__name__)
+from models import TaskCreate, Task, TaskComplete, ApplicationLog
 
 class InMemoryStorage:
     def __init__(self):
         self.tasks: Dict[str, Task] = {}  # task_id: Task
-        self.execution_logs: List[ExecutionLog] = []
+        self.application_logs: List[ApplicationLog] = [] # all app logs
     
     def create_task(self, task_data: TaskCreate) -> Task:
         task_id = str(uuid.uuid4())
@@ -38,24 +36,18 @@ class InMemoryStorage:
         task = self.tasks[task_id]
         task.is_completed = True
         task.completed_at = datetime.now()
-        execution_log = ExecutionLog(
-            task_id=task_id,
-            task_title=task.title,
-            estimated_duration=task.duration,
-            actual_duration=completion_data.actual_duration,
-            completion_date=datetime.now(),
-            notes=completion_data.notes
-        )
-        self.execution_logs.append(execution_log)
         logger.info(f"Task completed: {task.title} (ID: {task_id})")
         return task
     
-    def get_execution_logs(self) -> List[ExecutionLog]: # all
-        return self.execution_logs.copy()
+    def add_application_log(self, log_data: ApplicationLog):
+        self.application_logs.append(log_data)
+    
+    def get_application_logs(self) -> List[ApplicationLog]:
+        return self.application_logs.copy()
     
     def clear(self): # for tests only
         self.tasks.clear()
-        self.execution_logs.clear()
+        self.application_logs.clear()
         logger.info("Storage has been cleared")
 
 storage = InMemoryStorage()
