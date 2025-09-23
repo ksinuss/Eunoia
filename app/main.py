@@ -1,10 +1,12 @@
+import logging
 from logger import setup_logging
 from storage import storage
 from typing import Optional
 from models import TaskCreate, TaskComplete
 from fastapi import FastAPI, status, HTTPException
 
-logger = setup_logging(storage)
+setup_logging(storage)
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="Eunoia API", 

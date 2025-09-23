@@ -1,8 +1,11 @@
 import uuid
+import logging
 from logger import logger
 from datetime import datetime
 from typing import List, Optional, Dict
 from models import TaskCreate, Task, TaskComplete, ApplicationLog
+
+logger = logging.getLogger(__name__)
 
 class InMemoryStorage:
     def __init__(self):

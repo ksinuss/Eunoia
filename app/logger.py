@@ -1,6 +1,5 @@
 import logging
 from datetime import datetime
-from models import ApplicationLog
 
 class StorageLogHandler(logging.Handler):
     def __init__(self, storage):
@@ -12,6 +11,7 @@ class StorageLogHandler(logging.Handler):
     
     def emit(self, record):
         try:
+            from models import ApplicationLog
             log_data = ApplicationLog(
                 timestamp=datetime.fromtimestamp(record.created),
                 level=record.levelname,
@@ -29,21 +29,15 @@ class ConsoleLogHandler(logging.StreamHandler):
         ))
 
 def setup_logging(storage):
-    main_logger = logging.getLogger("eunoia")
-    main_logger.setLevel(logging.INFO)
-    
-    main_logger.handlers.clear()
+    root_logger = logging.getLogger()
+    root_logger.setLevel(logging.INFO)
+    root_logger.handlers.clear()
     
     storage_handler = StorageLogHandler(storage)
     console_handler = ConsoleLogHandler()
     
-    main_logger.addHandler(storage_handler)
-    main_logger.addHandler(console_handler)
-    
-    root_logger = logging.getLogger()
-    root_logger.setLevel(logging.WARNING)
-    
-    return main_logger
+    root_logger.addHandler(storage_handler)
+    root_logger.addHandler(console_handler)
 
 logger = logging.getLogger("eunoia")
 __all__ = ['logger']
