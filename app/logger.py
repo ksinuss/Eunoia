@@ -1,6 +1,5 @@
 import logging
 from datetime import datetime
-from storage import storage
 from models import ApplicationLog
 
 class StorageLogHandler(logging.Handler):
@@ -29,7 +28,7 @@ class ConsoleLogHandler(logging.StreamHandler):
             '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
         ))
 
-def setup_logging():
+def setup_logging(storage):
     main_logger = logging.getLogger("eunoia")
     main_logger.setLevel(logging.INFO)
     
@@ -46,5 +45,5 @@ def setup_logging():
     
     return main_logger
 
-logger = setup_logging()
+logger = logging.getLogger("eunoia")
 __all__ = ['logger']
